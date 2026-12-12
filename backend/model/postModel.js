@@ -31,9 +31,17 @@ export async function getPostById(id) {
 
 export async function updatePostStatus(id, status) {
     const result = await pool.query(
-        "UPDATE posts SET status = $1, published_at = CASE WHEN $1 = 'published' THEN NOW() ELSE NULL END WHERE id = $2 RETURNING *;",
+        `UPDATE posts
+         SET status = $1::varchar,
+             published_at = CASE
+                 WHEN $1::varchar = 'published' THEN NOW()
+                 ELSE NULL
+             END
+         WHERE id = $2
+         RETURNING *;`,
         [status, id],
     );
+
     return result.rows[0];
 }
 
