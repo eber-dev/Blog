@@ -4,6 +4,8 @@ import cors from 'cors';
 import { fileURLToPath } from 'url';
 import methodOverride from 'method-override';
 import pool from './db/pool.js';
+import authRoutes from './routes/authRoutes.js';
+import postRoutes from './routes/postRoutes.js';
 
 const app = express();
 
@@ -34,6 +36,10 @@ app.get('/api/db-test', async (req, res) => {
             .json({ error: 'Error al obtener los productos' });
     }
 });
+
+app.use('/api/auth', authRoutes);
+
+app.use('/api/posts', postRoutes);
 
 app.listen(3000, () => {
     console.log('Servidor ejecutándose en http://localhost:3000');
