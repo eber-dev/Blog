@@ -1,7 +1,15 @@
+import PostList from './components/PostList';
+
 function App() {
     return (
         <>
-            <h1>Mi proyecto React</h1>
+            <header className="header">
+                <h1>Mi Blog Increíble</h1>
+            </header>
+
+            <main>
+                <PostList />
+            </main>
         </>
     );
 }
