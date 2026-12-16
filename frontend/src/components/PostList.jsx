@@ -2,10 +2,8 @@ import { useState, useEffect } from 'react';
 import { getPosts } from '../services/api';
 
 export default function PostList() {
-    // 1. Memoria: creamos un estado para guardar los posts. Empieza como un arreglo vacío.
     const [posts, setPosts] = useState([]);
 
-    // 2. Disparador: cuando el componente aparezca en pantalla, pedimos los datos.
     useEffect(() => {
         const fetchPosts = async () => {
             try {
@@ -16,9 +14,8 @@ export default function PostList() {
             }
         };
         fetchPosts();
-    }, []); // El arreglo vacío [] significa "hazlo solo una vez al cargar"
+    }, []);
 
-    // 3. Renderizado
     return (
         <div>
             <h2>Últimos artículos</h2>
