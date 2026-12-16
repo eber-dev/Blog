@@ -36,3 +36,71 @@ export const createComment = async (postId, commentData) => {
     }
     return await response.json();
 };
+
+export const loginUser = async (email, password) => {
+    const response = await fetch(`${API_URL}/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+    });
+
+    const data = await response.json();
+    if (!response.ok) {
+        throw new Error(data.error || 'Error al iniciar sesión');
+    }
+    return data;
+};
+
+export const getAllPostsAdmin = async () => {
+    const token = localStorage.getItem('token'); // Leemos el JWT guardado
+    const response = await fetch(`${API_URL}/posts/admin`, {
+        headers: {
+            Authorization: `Bearer ${token}`, // Lo enviamos como espera el backend
+        },
+    });
+    if (!response.ok) throw new Error('No autorizado o error al cargar posts');
+    return await response.json();
+};
+
+export const createPost = async (title, content) => {
+    const token = localStorage.getItem('token');
+    const response = await fetch(`${API_URL}/posts`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ title, content }),
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.message || 'Error al crear post');
+    return data;
+};
+
+export const updatePostStatus = async (id, status) => {
+    const token = localStorage.getItem('token');
+    const response = await fetch(`${API_URL}/posts/${id}/status`, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ status }),
+    });
+    const data = await response.json();
+    if (!response.ok)
+        throw new Error(data.message || 'Error al actualizar estado');
+    return data;
+};
+
+export const deletePost = async (id) => {
+    const token = localStorage.getItem('token');
+    const response = await fetch(`${API_URL}/posts/${id}`, {
+        method: 'DELETE',
+        headers: {
+            Authorization: `Bearer ${token}`,
+        },
+    });
+    if (!response.ok) throw new Error('Error al eliminar post');
+    return await response.json();
+};
