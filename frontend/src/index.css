@@ -68,3 +68,21 @@ main {
     display: inline-block;
     margin-bottom: 1rem;
 }
+
+.header-link {
+    color: white !important;
+    text-decoration: none;
+}
+
+.header-link:visited,
+.header-link:hover,
+.header-link:active {
+    color: white !important;
+    text-decoration: none;
+}
+
+.post-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
