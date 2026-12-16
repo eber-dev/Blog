@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { getPostById } from '../services/api';
+import CommentSection from './CommentSection';
 
 export default function PostDetail() {
     const [post, setPost] = useState(null);
@@ -35,6 +36,8 @@ export default function PostDetail() {
             </p>
 
             <div className="post-content">{post.content}</div>
+
+            <CommentSection postId={post.id} />
         </article>
     );
 }
