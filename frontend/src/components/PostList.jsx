@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { getPosts } from '../services/api';
 
 export default function PostList() {
@@ -8,7 +9,7 @@ export default function PostList() {
         const fetchPosts = async () => {
             try {
                 const data = await getPosts();
-                setPosts(data); // Guardamos los datos en la memoria
+                setPosts(data);
             } catch (error) {
                 console.error(error);
             }
@@ -24,16 +25,22 @@ export default function PostList() {
             ) : (
                 <div className="post-grid">
                     {posts.map((post) => (
-                        <article key={post.id} className="post-card">
-                            <h3>{post.title}</h3>
-                            <p>{post.content.substring(0, 150)}...</p>
-                            <small>
-                                Publicado el:{' '}
-                                {new Date(
-                                    post.published_at,
-                                ).toLocaleDateString()}
-                            </small>
-                        </article>
+                        <Link
+                            to={`/post/${post.id}`}
+                            key={post.id}
+                            className="post-link"
+                        >
+                            <article className="post-card">
+                                <h3>{post.title}</h3>
+                                <p>{post.content.substring(0, 150)}...</p>
+                                <small>
+                                    Publicado el:{' '}
+                                    {new Date(
+                                        post.published_at,
+                                    ).toLocaleDateString()}
+                                </small>
+                            </article>
+                        </Link>
                     ))}
                 </div>
             )}

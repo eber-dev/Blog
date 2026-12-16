@@ -6,7 +6,6 @@ function App() {
     return (
         <>
             <header className="header">
-                {/* Usamos Link en lugar de <a> para no recargar la página */}
                 <h1>
                     <Link to="/" className="header-link">
                         Mi Blog Increíble
