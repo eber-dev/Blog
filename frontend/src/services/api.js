@@ -9,3 +9,9 @@ export const getPosts = async () => {
 
     return await response.json();
 };
+
+export const getPostById = async (id) => {
+    const response = await fetch(`${API_URL}/posts/${id}`);
+    if (!response.ok) throw new Error('Post no encontrado');
+    return await response.json();
+};
