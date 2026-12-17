@@ -282,3 +282,55 @@ main {
 .admin-actions .delete-btn {
     background: #e74c3c;
 }
+
+.comments-btn {
+    background-color: #8e44ad;
+    color: white;
+    border: none;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-left: 0.5rem;
+}
+
+.admin-comments-panel {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border: 2px solid #8e44ad;
+    border-radius: 8px;
+    background: #fdfbfe;
+}
+
+.admin-comments-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.close-btn {
+    background: #7f8c8d;
+    color: white;
+    border: none;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.admin-comments-list {
+    list-style: none;
+    padding: 0;
+}
+
+.admin-comment-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem;
+    border-bottom: 1px solid #e0d4e8;
+}
+
+.admin-comment-item p {
+    margin: 0.2rem 0 0 0;
+    color: #555;
+}

@@ -6,12 +6,14 @@ import {
     updatePostStatus,
     deletePost,
 } from '../services/api';
+import AdminComments from './AdminComments';
 
 export default function AdminDashboard() {
     const [posts, setPosts] = useState([]);
     const [title, setTitle] = useState('');
     const [content, setContent] = useState('');
     const [error, setError] = useState('');
+    const [selectedPost, setSelectedPost] = useState(null);
     const navigate = useNavigate();
 
     // Función reutilizable para recargar la lista (la usan los botones)
@@ -136,6 +138,12 @@ export default function AdminDashboard() {
                         </div>
                         <div className="admin-actions">
                             <button
+                                onClick={() => setSelectedPost(post)}
+                                className="comments-btn"
+                            >
+                                Comentarios
+                            </button>
+                            <button
                                 onClick={() =>
                                     handleToggleStatus(post.id, post.status)
                                 }
@@ -154,6 +162,13 @@ export default function AdminDashboard() {
                     </div>
                 ))}
             </div>
+
+            {selectedPost && (
+                <AdminComments
+                    post={selectedPost}
+                    onClose={() => setSelectedPost(null)}
+                />
+            )}
         </div>
     );
 }

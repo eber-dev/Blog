@@ -104,3 +104,19 @@ export const deletePost = async (id) => {
     if (!response.ok) throw new Error('Error al eliminar post');
     return await response.json();
 };
+
+export const deleteCommentAdmin = async (commentId) => {
+    const token = localStorage.getItem('token');
+    const response = await fetch(`${API_URL}/posts/comments/${commentId}`, {
+        method: 'DELETE',
+        headers: {
+            Authorization: `Bearer ${token}`,
+        },
+    });
+
+    if (!response.ok) {
+        const data = await response.json();
+        throw new Error(data.message || 'Error al eliminar comentario');
+    }
+    return await response.json();
+};
