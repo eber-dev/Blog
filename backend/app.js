@@ -6,6 +6,7 @@ import methodOverride from 'method-override';
 import pool from './db/pool.js';
 import authRoutes from './routes/authRoutes.js';
 import postRoutes from './routes/postRoutes.js';
+import commentRoutes from './routes/commentRoutes.js';
 
 const app = express();
 
@@ -40,6 +41,8 @@ app.get('/api/db-test', async (req, res) => {
 app.use('/api/auth', authRoutes);
 
 app.use('/api/posts', postRoutes);
+
+app.use('/api/posts', commentRoutes);
 
 app.listen(3000, () => {
     console.log('Servidor ejecutándose en http://localhost:3000');
